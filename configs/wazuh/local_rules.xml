@@ -1,0 +1,14 @@
+<!-- Appended to /var/ossec/etc/rules/local_rules.xml on the Wazuh manager -->
+<group name="pfsense,firewall,">
+  <rule id="100100" level="0">
+    <decoded_as>pfsense-filterlog</decoded_as>
+    <description>pfSense filterlog event</description>
+  </rule>
+
+  <rule id="100101" level="3">
+    <if_sid>100100</if_sid>
+    <action>block</action>
+    <description>pfSense blocked $(protocol) traffic from $(srcip) to $(dstip) on $(interface)</description>
+    <group>firewall_block,</group>
+  </rule>
+</group>

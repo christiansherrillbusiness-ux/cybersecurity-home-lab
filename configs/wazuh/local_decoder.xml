@@ -1,0 +1,12 @@
+<!-- Appended to /var/ossec/etc/decoders/local_decoder.xml on the Wazuh manager -->
+<!-- pfSense filterlog: BSD syslog from pfSense has no hostname field, so the
+     pre-decoder reads "filterlog[pid]:" as the hostname and no built-in decoder matches. -->
+<decoder name="pfsense-filterlog">
+  <prematch>,match,</prematch>
+</decoder>
+
+<decoder name="pfsense-filterlog-fields">
+  <parent>pfsense-filterlog</parent>
+  <regex type="pcre2">\d+,\d*,[^,]*,\d+,([^,]+),match,([^,]+),([^,]+),4,(?:[^,]*,){7}([^,]+),[^,]*,([^,]+),([^,]+)</regex>
+  <order>interface,action,direction,protocol,srcip,dstip</order>
+</decoder>

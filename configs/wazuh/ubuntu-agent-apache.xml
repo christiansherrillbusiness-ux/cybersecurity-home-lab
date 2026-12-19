@@ -1,0 +1,7 @@
+<!-- Appended to /var/ossec/etc/ossec.conf on the Ubuntu + DVWA agent -->
+<ossec_config>
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/apache2/access.log</location>
+  </localfile>
+</ossec_config>

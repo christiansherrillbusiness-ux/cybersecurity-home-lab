@@ -1,0 +1,8 @@
+<!-- Added to /var/ossec/etc/ossec.conf on the Wazuh manager, after the existing <remote> block -->
+<remote>
+  <connection>syslog</connection>
+  <port>514</port>
+  <protocol>udp</protocol>
+  <allowed-ips>10.10.30.1</allowed-ips>      <!-- pfSense (CORP interface) -->
+  <allowed-ips>10.10.10.0/24</allowed-ips>   <!-- VULN subnet (Metasploitable) -->
+</remote>
